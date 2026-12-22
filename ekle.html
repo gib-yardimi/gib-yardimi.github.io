@@ -59,7 +59,7 @@
 
       <form id="konu-formu" aria-label="Konu ekle" hidden>
         <p>Yeni bir konu başlığı aç. Konu, içinde materyal olmasa da ders sayfasında görünür.</p>
-        <div class="ikili">
+        <div class="yanyana">
           <div>
             <label for="k-ders">Ders</label>
             <select id="k-ders" required>
@@ -77,6 +77,14 @@
               <option value="12">12. sınıf</option>
             </select>
           </div>
+          <div>
+            <label for="k-seviye">Seviye</label>
+            <select id="k-seviye" required>
+              <option value="">Seç</option>
+              <option value="SL">SL</option>
+              <option value="HL">HL</option>
+            </select>
+          </div>
         </div>
         <label for="k-konu">Konunun adı</label>
         <input id="k-konu" maxlength="80" autocomplete="off" aria-describedby="k-not" required>
@@ -86,7 +94,7 @@
 
       <form id="materyal-formu" aria-label="Materyal ekle" hidden>
         <p>Var olan bir konunun altına dosya veya link ekle.</p>
-        <div class="ikili">
+        <div class="yanyana">
           <div>
             <label for="ders">Ders</label>
             <select id="ders" required>
@@ -102,6 +110,14 @@
               <option value="">Seç</option>
               <option value="11">11. sınıf</option>
               <option value="12">12. sınıf</option>
+            </select>
+          </div>
+          <div>
+            <label for="seviye">Seviye</label>
+            <select id="seviye" required>
+              <option value="">Seç</option>
+              <option value="SL">SL</option>
+              <option value="HL">HL</option>
             </select>
           </div>
         </div>

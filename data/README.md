@@ -1,11 +1,12 @@
 # Konu ve materyal ekleme
 
-Bütün materyaller bu klasördeki `materyaller.json` dosyasındadır. Kayıtlar ders sayfalarında sınıfa ve konuya göre kendiliğinden sıralanır. En kolay yol sitedeki [Konu ve materyal ekle](https://gib-yardimi.github.io/ekle.html) sayfasıdır; konuları, dosyaları ve kayıtları kendisi ekler. Elle eklemek için dosyayı GitHub'da açın, kalem simgesine basın ve listeye bir kayıt ekleyin. Kayıtların arasında virgül olmalı, son kayıttan sonra virgül olmamalıdır.
+Bütün materyaller bu klasördeki `materyaller.json` dosyasındadır. Kayıtlar ders sayfalarında sınıfa, seviyeye ve konuya göre kendiliğinden sıralanır. En kolay yol sitedeki [Konu ve materyal ekle](https://gib-yardimi.github.io/ekle.html) sayfasıdır; konuları, dosyaları ve kayıtları kendisi ekler. Elle eklemek için dosyayı GitHub'da açın, kalem simgesine basın ve listeye bir kayıt ekleyin. Kayıtların arasında virgül olmalı, son kayıttan sonra virgül olmamalıdır.
 
 ```json
 {
   "ders": "kimya",
   "sinif": 11,
+  "seviye": "HL",
   "konu": "Atombau",
   "baslik": "Materyalin adı",
   "link": "https://..."
@@ -13,11 +14,12 @@ Bütün materyaller bu klasördeki `materyaller.json` dosyasındadır. Kayıtlar
 ```
 
 - `ders`: `kimya`, `biyoloji` veya `fizik`.
+- `seviye`: `SL` veya `HL`. Yazılmazsa HL sayılır.
 - `konu`: Aynı konudaki materyallerde aynı şekilde yazılmalıdır, yoksa ayrı başlıklar oluşur.
 - `link`: Dosyanın herkese açık linki veya bu depodaki yolu, örneğin `dosyalar/atombau.pdf`. Google Classroom linkleri kabul edilmez.
 - `"ornek": true` yazan kayıtlar gerçek materyal değildir, gerçek materyaller eklenince silinmelidir.
 
-Yeni konular `konular.json` dosyasında `ders`, `sinif` ve `konu` alanlarıyla tutulur. Materyali olmayan konular da ders sayfasında görünür.
+Yeni konular `konular.json` dosyasında `ders`, `sinif`, `seviye` ve `konu` alanlarıyla tutulur. Materyali olmayan konular da ders sayfasında görünür.
 
 ## Site içinde açılan dosyalar
 
