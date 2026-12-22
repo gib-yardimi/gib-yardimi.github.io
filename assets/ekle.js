@@ -88,7 +88,7 @@
 
   // Dosya adı başlıktan üretilir; yüklenen dosyanın kendi adında kişisel bilgi olabilir.
   function dosyaAdi(kayit) {
-    return [kayit.ders, kayit.sinif, kayit.baslik].join("-").toLowerCase()
+    return [kayit.ders, kayit.sinif, kayit.seviye, kayit.baslik].join("-").toLowerCase()
       .replace(/ß/g, "ss").replace(/ı/g, "i")
       .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
@@ -100,10 +100,11 @@
     return yol;
   }
 
-  // Bir dersin ve sınıfın konuları: eklenen konular ve materyallerde geçen konular.
-  function konulari(kaynak, ders, sinif) {
+  // Seviye alanı olmayan kayıtlar, bu alan eklenmeden önce girilen HL kayıtlarıdır.
+  // Bir dersin, sınıfın ve seviyenin konuları: eklenen konular ve materyallerde geçen konular.
+  function konulari(kaynak, ders, sinif, seviye) {
     var adlar = kaynak.konular.concat(kaynak.liste).filter(function (k) {
-      return k.ders === ders && String(k.sinif) === String(sinif) && k.konu;
+      return k.ders === ders && String(k.sinif) === String(sinif) && (k.seviye || "HL") === seviye && k.konu;
     }).map(function (k) { return String(k.konu).trim(); });
     return Array.from(new Set(adlar)).sort(function (a, b) { return a.localeCompare(b, "de", { numeric: true }); });
   }
@@ -144,8 +145,8 @@
 
   function konuKaydet(konu) {
     return yaz("Konu ekle: " + konu.konu, function (hal) {
-      var ayni = konulari(hal, konu.ders, konu.sinif).find(function (k) { return k.toLowerCase() === konu.konu.toLowerCase(); });
-      if (ayni) throw Hata("\"" + ayni + "\" konusu bu sınıfta zaten var.");
+      var ayni = konulari(hal, konu.ders, konu.sinif, konu.seviye).find(function (k) { return k.toLowerCase() === konu.konu.toLowerCase(); });
+      if (ayni) throw Hata("\"" + ayni + "\" konusu bu sınıf ve seviyede zaten var.");
       var konular = hal.konular.concat(konu);
       return {
         liste: hal.liste,
@@ -191,11 +192,12 @@
     return o;
   }
 
-  // Materyal formundaki konu listesini seçilen derse ve sınıfa göre doldurur.
+  // Materyal formundaki konu listesini seçilen derse, sınıfa ve seviyeye göre doldurur.
   function konulariGoster() {
-    var ders = al("ders").value, sinif = al("sinif").value, onceki = al("konu").value;
-    var konular = ders && sinif ? konulari(veri, ders, sinif) : [];
-    var ilk = !ders || !sinif ? "Önce ders ve sınıf seç" : konular.length ? "Seç" : "Bu sınıfta henüz konu yok";
+    var ders = al("ders").value, sinif = al("sinif").value, seviye = al("seviye").value, onceki = al("konu").value;
+    var secildi = ders && sinif && seviye;
+    var konular = secildi ? konulari(veri, ders, sinif, seviye) : [];
+    var ilk = !secildi ? "Önce ders, sınıf ve seviye seç" : konular.length ? "Seç" : "Burada henüz konu yok";
     al("konu").replaceChildren(secenek("", ilk));
     konular.forEach(function (k) { al("konu").append(secenek(k, k)); });
     al("konu").disabled = !konular.length;
@@ -289,6 +291,7 @@
 
   al("ders").addEventListener("change", konulariGoster);
   al("sinif").addEventListener("change", konulariGoster);
+  al("seviye").addEventListener("change", konulariGoster);
   window.addEventListener("hashchange", function () {
     bolumGoster();
     durum("");
@@ -309,20 +312,26 @@
 
   function eklendi(ad, kayit) {
     var a = document.createElement("a");
-    a.href = kayit.ders + ".html?" + new URLSearchParams({ sinif: kayit.sinif, konu: kayit.konu });
+    a.href = kayit.ders + ".html?" + new URLSearchParams({ sinif: kayit.sinif, seviye: kayit.seviye, konu: kayit.konu });
     a.textContent = "Ders sayfasında gör";
     durum("\"" + ad + "\" eklendi. Bir iki dakika içinde sitede görünür. ", "tamam").append(a, ".");
   }
 
   al("konu-formu").addEventListener("submit", function (e) {
     e.preventDefault();
-    var konu = { ders: al("k-ders").value, sinif: Number(al("k-sinif").value), konu: al("k-konu").value.trim() };
+    var konu = {
+      ders: al("k-ders").value,
+      sinif: Number(al("k-sinif").value),
+      seviye: al("k-seviye").value,
+      konu: al("k-konu").value.trim()
+    };
     if (!konu.konu) return void durum("Konunun adı boş olamaz.", "hata");
     calistir(e.target, "Konu ekleniyor, sayfayı kapatma…", function () { return konuKaydet(konu); }, function () {
       al("k-konu").value = "";
       // Materyal formu yeni konu seçili olarak hazır bekler.
       al("ders").value = konu.ders;
       al("sinif").value = String(konu.sinif);
+      al("seviye").value = konu.seviye;
       konulariGoster();
       al("konu").value = konu.konu;
       eklendi(konu.konu, konu);
@@ -335,6 +344,7 @@
     var kayit = {
       ders: al("ders").value,
       sinif: Number(al("sinif").value),
+      seviye: al("seviye").value,
       konu: al("konu").value,
       baslik: al("baslik").value.trim(),
       link: linkli ? al("link").value.trim() : ""

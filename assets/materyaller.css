@@ -1,6 +1,6 @@
 /* Materyal listesi. Renkler style.css dosyasından gelir. */
 [data-materyaller] { padding-block: 1.5rem; }
-.mat-filtre { display: flex; flex-wrap: wrap; gap: 1rem; max-width: 34rem; }
+.mat-filtre { display: flex; flex-wrap: wrap; gap: 1rem; max-width: 48rem; }
 .mat-filtre label { flex: 1 1 12rem; min-width: 0; font-weight: 700; }
 .mat-filtre select {
   display: block;

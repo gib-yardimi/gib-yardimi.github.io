@@ -1,13 +1,16 @@
-// data/materyaller.json ve data/konular.json dosyalarını okur, bir dersin materyallerini sınıf > konu sırasıyla listeler.
+// data/materyaller.json ve data/konular.json dosyalarını okur, bir dersin materyallerini sınıf > seviye > konu sırasıyla listeler.
+// Aynı sınıfın SL ve HL materyalleri ayrı bölümlerde gösterilir.
 // Kullanım: <div data-materyaller data-ders="kimya"></div>
 // Yazılar sayfanın diline (<html lang>) göre seçilir.
 (function () {
   "use strict";
 
   var DERSLER = ["kimya", "biyoloji", "fizik"];
+  var SEVIYELER = ["SL", "HL"];
+  var ALANLAR = ["sinif", "seviye", "konu"]; // Filtrelerin sırası
   var YAZILAR = {
     de: {
-      sinif: "Klasse", konu: "Thema", tumu: "Alle", filtre: "Materialien filtern", ornek: "Beispieleintrag",
+      sinif: "Klasse", seviye: "Niveau", konu: "Thema", tumu: "Alle", filtre: "Materialien filtern", ornek: "Beispieleintrag",
       sinifAdi: function (s) { return s + ". Klasse"; },
       sayi: function (n) { return n === 1 ? "1 Material" : n + " Materialien"; },
       bos: "Noch leer. Hier kommt Material hin.",
@@ -15,7 +18,7 @@
       yuklenemedi: "Die Materialliste konnte nicht geladen werden."
     },
     en: {
-      sinif: "Grade", konu: "Topic", tumu: "All", filtre: "Filter materials", ornek: "Sample entry",
+      sinif: "Grade", seviye: "Level", konu: "Topic", tumu: "All", filtre: "Filter materials", ornek: "Sample entry",
       sinifAdi: function (s) { return "Grade " + s; },
       sayi: function (n) { return n === 1 ? "1 material" : n + " materials"; },
       bos: "Still empty. Materials will go here.",
@@ -48,11 +51,21 @@
     return Array.from(new Set(liste.map(function (m) { return m[alan]; })));
   }
 
+  var SEVIYE_HATASI = "seviye şunlardan biri olmalı: " + SEVIYELER.join(", ");
+
+  // Seviye alanı olmayan kayıtlar, bu alan eklenmeden önce girilen HL kayıtlarıdır.
+  function seviyesi(kayit) {
+    return metin(kayit.seviye).toUpperCase() || "HL";
+  }
+
   // Konu kaydını, materyali olmayan bir satır olarak hazırlar. Böylece boş konular da listede görünür.
   function konuHazirla(kayit) {
-    var k = { ders: metin(kayit && kayit.ders), sinif: metin(kayit && kayit.sinif), konu: metin(kayit && kayit.konu), bosKonu: true };
+    if (!kayit || typeof kayit !== "object") return { hata: "kayıt { } içinde yazılmalı" };
+    var k = { ders: metin(kayit.ders), sinif: metin(kayit.sinif), seviye: seviyesi(kayit), konu: metin(kayit.konu), bosKonu: true };
     var eksik = ["ders", "sinif", "konu"].filter(function (a) { return !k[a]; });
-    return eksik.length ? { hata: "eksik alan: " + eksik.join(", ") } : k;
+    if (eksik.length) return { hata: "eksik alan: " + eksik.join(", ") };
+    if (SEVIYELER.indexOf(k.seviye) === -1) return { hata: SEVIYE_HATASI };
+    return k;
   }
 
   // Kaydı düzenler; bir sorun varsa { hata: "..." } döndürür.
@@ -61,6 +74,7 @@
     var m = {
       ders: metin(kayit.ders),
       sinif: metin(kayit.sinif),
+      seviye: seviyesi(kayit),
       konu: metin(kayit.konu),
       baslik: metin(kayit.baslik),
       link: metin(kayit.link),
@@ -71,6 +85,7 @@
     if (DERSLER.indexOf(m.ders) === -1) {
       return { hata: "ders şunlardan biri olmalı: " + DERSLER.join(", ") };
     }
+    if (SEVIYELER.indexOf(m.seviye) === -1) return { hata: SEVIYE_HATASI };
     var adres;
     try { adres = new URL(m.link, document.baseURI); } catch (e) { return { hata: "link geçersiz" }; }
     if (adres.protocol !== "https:" && adres.origin !== location.origin) {
@@ -90,26 +105,29 @@
   function listele(materyaller) {
     var parca = document.createDocumentFragment();
     benzersiz(materyaller, "sinif").sort(sirala).forEach(function (sinif) {
-      var siniftakiler = materyaller.filter(function (m) { return m.sinif === sinif; });
-      var konular = el("div", {});
-      benzersiz(siniftakiler, "konu").sort(sirala).forEach(function (konu) {
-        var konudakiler = siniftakiler.filter(function (m) { return m.konu === konu && !m.bosKonu; });
-        var ul = el("ul", { "class": "materials" });
-        konudakiler.forEach(function (m) {
-          var a = el("a", { href: m.link, target: "_blank", rel: "noopener noreferrer", text: m.baslik });
-          var li = el("li", {}, [a]);
-          if (m.ornek) li.append(" ", el("span", { "class": "mat-ornek", text: YAZI.ornek }));
-          ul.appendChild(li);
+      SEVIYELER.forEach(function (seviye) {
+        var bolumdekiler = materyaller.filter(function (m) { return m.sinif === sinif && m.seviye === seviye; });
+        if (!bolumdekiler.length) return;
+        var konular = el("div", {});
+        benzersiz(bolumdekiler, "konu").sort(sirala).forEach(function (konu) {
+          var konudakiler = bolumdekiler.filter(function (m) { return m.konu === konu && !m.bosKonu; });
+          var ul = el("ul", { "class": "materials" });
+          konudakiler.forEach(function (m) {
+            var a = el("a", { href: m.link, target: "_blank", rel: "noopener noreferrer", text: m.baslik });
+            var li = el("li", {}, [a]);
+            if (m.ornek) li.append(" ", el("span", { "class": "mat-ornek", text: YAZI.ornek }));
+            ul.appendChild(li);
+          });
+          konular.appendChild(el("section", { "class": "mat-konu", "data-konu": konu }, [
+            el("h3", { text: konu }),
+            konudakiler.length ? ul : el("p", { "class": "mat-durum", text: YAZI.bosKonu })
+          ]));
         });
-        konular.appendChild(el("section", { "class": "mat-konu", "data-konu": konu }, [
-          el("h3", { text: konu }),
-          konudakiler.length ? ul : el("p", { "class": "mat-durum", text: YAZI.bosKonu })
+        parca.appendChild(el("section", { "class": "group", "data-sinif": sinif, "data-seviye": seviye }, [
+          el("h2", { text: sinifAdi(sinif) + " " + seviye }),
+          konular
         ]));
       });
-      parca.appendChild(el("section", { "class": "group", "data-sinif": sinif }, [
-        el("h2", { text: sinifAdi(sinif) }),
-        konular
-      ]));
     });
     return parca;
   }
@@ -118,12 +136,13 @@
     var materyaller = tumMateryaller.filter(function (m) { return m.ders === kutu.getAttribute("data-ders"); });
     // Seçimler adres çubuğuna yazılır, böylece bir sınıfın veya konunun linki paylaşılabilir.
     var sorgu = new URLSearchParams(location.search);
-    var secim = { sinif: sorgu.get("sinif") || "", konu: sorgu.get("konu") || "" };
+    var secim = {};
+    ALANLAR.forEach(function (alan) { secim[alan] = sorgu.get(alan) || ""; });
 
     var kutular = {};
     var form = el("form", { "class": "mat-filtre", "aria-label": YAZI.filtre });
     form.addEventListener("submit", function (e) { e.preventDefault(); });
-    ["sinif", "konu"].forEach(function (alan) {
+    ALANLAR.forEach(function (alan) {
       var select = el("select", { name: alan });
       select.addEventListener("change", function () {
         secim[alan] = select.value;
@@ -137,8 +156,8 @@
     var sonuc = el("div", {});
 
     function doldur(alan, liste, yazi) {
-      var degerler = benzersiz(liste, alan).sort(sirala);
-      // Sınıf değişince artık bulunmayan konu seçimi temizlenir.
+      var degerler = alan === "seviye" ? SEVIYELER : benzersiz(liste, alan).sort(sirala);
+      // Sınıf veya seviye değişince artık bulunmayan konu seçimi temizlenir.
       if (degerler.indexOf(secim[alan]) === -1) secim[alan] = "";
       kutular[alan].replaceChildren(el("option", { value: "", text: YAZI.tumu }));
       degerler.forEach(function (d) {
@@ -149,12 +168,12 @@
     }
 
     function ciz() {
-      var kalan = doldur("konu", doldur("sinif", materyaller, sinifAdi), String);
+      var kalan = doldur("konu", doldur("seviye", doldur("sinif", materyaller, sinifAdi), String), String);
       durum.textContent = YAZI.sayi(kalan.filter(function (m) { return !m.bosKonu; }).length);
-      sonuc.replaceChildren(listele(kalan));
+      sonuc.replaceChildren(kalan.length ? listele(kalan) : el("p", { "class": "empty", text: YAZI.bos }));
 
       var yeni = new URLSearchParams(location.search);
-      ["sinif", "konu"].forEach(function (alan) {
+      ALANLAR.forEach(function (alan) {
         if (secim[alan]) yeni.set(alan, secim[alan]); else yeni.delete(alan);
       });
       var s = yeni.toString();
