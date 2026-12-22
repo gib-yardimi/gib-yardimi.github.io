@@ -7,7 +7,7 @@ var DAL = "main";
 var LISTE = "data/materyaller.json";
 var KONULAR = "data/konular.json";
 var YAZAR = { name: "gib-yardimi", email: "372449573+gib-yardimi@users.noreply.github.com" };
-var DERSLER = ["kimya", "biyoloji", "fizik"];
+var DERSLER = ["kimya", "biyoloji", "fizik", "matematik"];
 var SINIFLAR = [11, 12];
 var SEVIYELER = ["SL", "HL"];
 var UZANTILAR = ["pdf", "png", "jpg", "jpeg", "gif", "webp"];
@@ -233,6 +233,6 @@ function haberVer(kayit) {
 function kurulumuDene() {
   var hal = sonHal();
   github("/git/blobs", "post", { content: "kurulum denemesi", encoding: "utf-8" });
-  MailApp.sendEmail(Session.getEffectiveUser().getEmail(), "GIB Fen Bilimleri: kurulum tamam", "Anahtar çalışıyor. Sitede " + hal.liste.length + " materyal var.");
+  MailApp.sendEmail(Session.getEffectiveUser().getEmail(), "GIB Sayısal: kurulum tamam", "Anahtar çalışıyor. Sitede " + hal.liste.length + " materyal var.");
   console.log("Kurulum tamam. Şimdi web uygulaması olarak dağıtabilirsin.");
 }
