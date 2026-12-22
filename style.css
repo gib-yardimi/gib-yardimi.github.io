@@ -70,6 +70,15 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .intro h1 { font-size: clamp(2.25rem, 8vw, 4rem); max-width: 14ch; }
 .intro p { max-width: 38rem; margin-top: 1.25rem; }
 
+.portrait {
+  display: block;
+  width: 100%;
+  max-width: 20rem;
+  height: auto;
+  margin: 2rem auto 0;
+  border-radius: 1.5rem;
+}
+
 .rules {
   max-width: 42rem;
   margin-top: 2rem;
@@ -139,6 +148,11 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 footer { border-top: 1px solid var(--line); color: var(--muted); }
 footer .wrap { padding-block: 1.5rem; }
+
+@media (min-width: 56rem) {
+  .intro { display: grid; grid-template-columns: 1fr 20rem; gap: 2.5rem; align-items: center; }
+  .portrait { margin: 0; }
+}
 
 @media (min-width: 48rem) {
   .group { display: grid; grid-template-columns: 16rem 1fr; gap: 2rem; }
