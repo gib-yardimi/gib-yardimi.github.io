@@ -70,6 +70,17 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .intro h1 { font-size: clamp(2.25rem, 8vw, 4rem); max-width: 14ch; }
 .intro p { max-width: 38rem; margin-top: 1.25rem; }
 
+.rules {
+  max-width: 42rem;
+  margin-top: 2rem;
+  padding: 1.25rem;
+  border: 2px solid var(--ink);
+  border-radius: .5rem;
+}
+.rules h2 { font-size: 1.5rem; }
+.rules p { margin-top: .75rem; }
+.rules ul { margin: .25rem 0 0; padding-left: 1.25rem; }
+
 .subject {
   display: block;
   background: var(--subject);
