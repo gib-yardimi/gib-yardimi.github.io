@@ -150,7 +150,8 @@ footer { border-top: 1px solid var(--line); color: var(--muted); }
 footer .wrap { padding-block: 1.5rem; }
 
 @media (min-width: 56rem) {
-  .intro { display: grid; grid-template-columns: 1fr 20rem; column-gap: 2.5rem; }
+  /* 4rem üst menünün yüksekliği: ilk ekranda ders bölümleri görünmez. */
+  .intro { display: grid; grid-template-columns: 1fr 20rem; column-gap: 2.5rem; align-content: center; min-height: calc(100vh - 4rem); }
   .intro h1 { font-size: min(4rem - 10pt, 5vw); max-width: none; }
   .portrait { grid-area: 1 / 2 / span 2; align-self: center; margin: 0; }
 }
