@@ -7,11 +7,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <meta name="referrer" content="no-referrer">
-  <title>Konu ve materyal ekle | GIB Fen Bilimleri</title>
-  <link rel="icon" type="image/png" href="assets/favicon.png?v=3">
-  <link rel="stylesheet" href="style.css?v=3">
-  <link rel="stylesheet" href="assets/ekle.css?v=3">
-  <script src="assets/ekle.js?v=3" defer></script>
+  <title>Konu ve materyal yönetimi | GIB Fen Bilimleri</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=4">
+  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="assets/ekle.css?v=4">
+  <script src="assets/ekle.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">İçeriğe geç</a>
@@ -31,7 +31,7 @@
 
   <main id="main">
     <div class="wrap ekle">
-      <h1 id="sayfa-basligi">Konu ve materyal ekle</h1>
+      <h1>Konu ve materyal yönetimi</h1>
       <noscript><p class="empty">Bu sayfa için tarayıcında JavaScript açık olmalıdır.</p></noscript>
 
       <form id="giris" hidden>
@@ -51,9 +51,10 @@
 
       <div id="yonetim" hidden>
         <p class="hesap"><span id="hesap"></span> <button type="button" id="cikis" class="ikincil">Çıkış yap</button></p>
-        <nav class="bolumler" aria-label="Ne eklemek istiyorsun?">
+        <nav class="bolumler" aria-label="Ne yapmak istiyorsun?">
           <a href="#konu">Konu ekle</a>
           <a href="#materyal">Materyal ekle</a>
+          <a href="#sil" id="sil-sekmesi" hidden>Sil</a>
         </nav>
       </div>
 
@@ -146,7 +147,18 @@
         <button type="submit">Materyali ekle</button>
       </form>
 
+      <section id="silme" aria-label="Konu ve materyal sil" hidden>
+        <p>Silinen materyalin dosyası da siteden kalkar, ama deponun geçmişinde kalır.</p>
+        <div id="silme-listesi"></div>
+      </section>
+
       <p id="durum" role="status" hidden></p>
+
+      <dialog id="sil-onay" aria-labelledby="sil-soru">
+        <p id="sil-soru"></p>
+        <button type="button" id="sil-evet" class="tehlike">Evet, sil</button>
+        <button type="button" id="sil-hayir" class="ikincil">Vazgeç</button>
+      </dialog>
     </div>
   </main>
 
