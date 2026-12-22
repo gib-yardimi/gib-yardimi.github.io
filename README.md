@@ -5,7 +5,7 @@ IELEV'de okuyan GIB öğrencilerine sayısal derslerinde yardım edecek bir webs
 
 Bu site ve GitHub deposu herkese açıktır. Buraya eklenen her şeyi internetteki herkes görebilir. Silinen dosyalar da deponun geçmişinde kalabilir.
 
-Materyal eklemeden önce dosyanın içini, adını ve ekran görüntülerini kişisel bilgilere karşı kontrol et.
+Materyal eklemeden önce dosyanın içini, adını ve ekran görüntülerini kişisel bilgilere karşı kontrol et. **Öğretmenler ile paylaşmayınız.**
 
 **Asla ekleme:**
 
