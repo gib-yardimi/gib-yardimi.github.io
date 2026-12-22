@@ -7,6 +7,8 @@
   <meta name="description" content="Physics materials for GIB students at IELEV.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/materyaller.css">
+  <script src="assets/materyaller.js" defer></script>
 </head>
 <body class="fizik">
   <a class="skip" href="#main" lang="tr">İçeriğe geç</a>
@@ -36,32 +38,10 @@
       </div>
     </div>
 
-    <!--
-      TAHMİN: Üç bölümün başlıkları geçicidir. Konuya veya sınıfa göre de ayrılabilir.
-
-      Materyal listesi örneği:
-      <ul class="materials">
-        <li><a href="LINK">LINK</a></li>
-      </ul>
-    -->
+    <!-- Liste data/materyaller.json dosyasından gelir. Materyal eklemek için data/README.md dosyasına bakın. -->
     <div class="wrap">
-      <section class="group">
-        <h2>Presentations</h2>
-        <!-- BOŞ YER: Materyal gelince alttaki satırı silip yerine listeyi koyun. -->
-        <p class="empty">Still empty. Materials will go here.</p>
-      </section>
-
-      <section class="group">
-        <h2>Worksheets</h2>
-        <!-- BOŞ YER: Materyal gelince alttaki satırı silip yerine listeyi koyun. -->
-        <p class="empty">Still empty. Materials will go here.</p>
-      </section>
-
-      <section class="group">
-        <h2>More materials</h2>
-        <!-- BOŞ YER: Materyal gelince alttaki satırı silip yerine listeyi koyun. -->
-        <p class="empty">Still empty. Materials will go here.</p>
-      </section>
+      <div data-materyaller data-ders="fizik"><p>Loading…</p></div>
+      <noscript><p class="empty">Please turn on JavaScript to see the materials.</p></noscript>
     </div>
   </main>
 

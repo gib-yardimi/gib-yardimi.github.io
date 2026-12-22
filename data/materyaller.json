@@ -1,0 +1,50 @@
+[
+  {
+    "ders": "kimya",
+    "sinif": 9,
+    "konu": "Atombau",
+    "baslik": "BEISPIEL: Arbeitsblatt zum Atombau",
+    "link": "https://example.com/",
+    "ornek": true
+  },
+  {
+    "ders": "kimya",
+    "sinif": 10,
+    "konu": "Säuren und Basen",
+    "baslik": "BEISPIEL: Zusammenfassung zu Säuren und Basen",
+    "link": "https://example.com/",
+    "ornek": true
+  },
+  {
+    "ders": "biyoloji",
+    "sinif": 9,
+    "konu": "Zellbiologie",
+    "baslik": "BEISPIEL: Arbeitsblatt zum Aufbau der Zelle",
+    "link": "https://example.com/",
+    "ornek": true
+  },
+  {
+    "ders": "biyoloji",
+    "sinif": 10,
+    "konu": "Genetik",
+    "baslik": "BEISPIEL: Zusammenfassung zur Genetik",
+    "link": "https://example.com/",
+    "ornek": true
+  },
+  {
+    "ders": "fizik",
+    "sinif": 9,
+    "konu": "Forces",
+    "baslik": "SAMPLE: Worksheet on forces",
+    "link": "https://example.com/",
+    "ornek": true
+  },
+  {
+    "ders": "fizik",
+    "sinif": 10,
+    "konu": "Electricity",
+    "baslik": "SAMPLE: Summary of electric circuits",
+    "link": "https://example.com/",
+    "ornek": true
+  }
+]
