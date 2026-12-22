@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <!-- Bu sayfada GitHub anahtarı girildiği için yalnızca sitenin kendi kodu çalışır ve yalnızca GitHub'a bağlanılır. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <meta name="referrer" content="no-referrer">
   <title>Konu ve materyal ekle | GIB Fen Bilimleri</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="assets/ekle.css">
   <script src="assets/ekle.js" defer></script>
@@ -17,7 +17,7 @@
   <a class="skip" href="#main">İçeriğe geç</a>
   <header class="top">
     <div class="wrap">
-      <a class="brand" href="index.html">GIB Fen Bilimleri</a>
+      <a class="brand" href="index.html"><img src="assets/logo.png" width="44" height="44" alt="">GIB Fen Bilimleri</a>
       <nav aria-label="Ana menü">
         <ul>
           <li><a href="index.html">Ana sayfa</a></li>
