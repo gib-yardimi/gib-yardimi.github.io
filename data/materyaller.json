@@ -46,5 +46,13 @@
     "konu": "IB-Materialien",
     "baslik": "Datenheft",
     "link": "dosyalar/kimya-11-hl-datenheft.pdf"
+  },
+  {
+    "ders": "kimya",
+    "sinif": 11,
+    "seviye": "HL",
+    "konu": "S1.1 Teilchen",
+    "baslik": "Teilchen",
+    "link": "dosyalar/kimya-11-hl-teilchen.pdf"
   }
 ]
