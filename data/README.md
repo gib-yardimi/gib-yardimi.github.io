@@ -1,6 +1,6 @@
 # Materyal ekleme
 
-Bütün materyaller bu klasördeki `materyaller.json` dosyasındadır. Kayıtlar ders sayfalarında sınıfa ve konuya göre kendiliğinden sıralanır. Yeni bir materyal için dosyayı GitHub'da açın, kalem simgesine basın ve listeye bir kayıt ekleyin. Kayıtların arasında virgül olmalı, son kayıttan sonra virgül olmamalıdır.
+Bütün materyaller bu klasördeki `materyaller.json` dosyasındadır. Kayıtlar ders sayfalarında sınıfa ve konuya göre kendiliğinden sıralanır. En kolay yol sitedeki [Materyal ekle](https://gib-yardimi.github.io/ekle.html) sayfasıdır; dosyayı da kaydı da kendisi ekler. Elle eklemek için dosyayı GitHub'da açın, kalem simgesine basın ve listeye bir kayıt ekleyin. Kayıtların arasında virgül olmalı, son kayıttan sonra virgül olmamalıdır.
 
 ```json
 {

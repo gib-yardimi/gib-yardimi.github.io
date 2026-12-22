@@ -1,0 +1,47 @@
+/* Materyal ekleme sayfası. Renkler style.css dosyasından gelir. */
+.ekle { padding-block: clamp(1.5rem, 5vw, 3rem); }
+.ekle h1 { font-size: clamp(2rem, 7vw, 3rem); margin-bottom: 1.5rem; }
+.ekle form, #durum { max-width: 36rem; }
+.ekle [hidden] { display: none !important; }
+.ekle ol { padding-left: 1.25rem; }
+.ekle li { margin-block: .5rem; }
+.ekle code { overflow-wrap: anywhere; }
+.ekle label, .ekle legend { display: block; margin-top: 1.25rem; font-weight: 700; }
+.ekle input:not([type=checkbox], [type=radio]), .ekle select {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: .25rem;
+  padding: .4rem .6rem;
+  border: 1px solid #8792a8;
+  border-radius: .5rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+.ekle :is(input, select, button):focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.ekle .onay { display: flex; gap: .6rem; align-items: flex-start; font-weight: 400; }
+.ekle .onay input { flex: none; width: 1.25rem; height: 1.25rem; margin: .2rem 0 0; }
+.ekle fieldset { margin: 1.5rem 0 0; padding: 0 1rem 1rem; border: 1px solid var(--line); border-radius: .5rem; }
+.ekle fieldset .onay { margin-top: .6rem; }
+.ekle legend { padding-inline: .3rem; }
+.ikili { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0 1rem; }
+.not { margin-top: .4rem; color: var(--muted); font-size: .9375rem; }
+.hesap { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; }
+.ekle button {
+  min-height: 2.75rem;
+  margin-top: 1.5rem;
+  padding: .5rem 1.25rem;
+  border: 2px solid var(--ink);
+  border-radius: .5rem;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ekle button.ikincil { margin-top: 0; background: var(--paper); color: var(--ink); }
+.ekle button:disabled { opacity: .6; cursor: default; }
+#durum { margin-top: 1.5rem; padding: 1rem; border: 2px solid var(--line); border-radius: .5rem; overflow-wrap: anywhere; }
+#durum.hata { border-color: #b3261e; }
+#durum.tamam { border-color: #1d7a3e; }
