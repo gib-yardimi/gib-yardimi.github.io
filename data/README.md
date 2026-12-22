@@ -5,7 +5,7 @@ Bütün materyaller bu klasördeki `materyaller.json` dosyasındadır. Kayıtlar
 ```json
 {
   "ders": "kimya",
-  "sinif": 9,
+  "sinif": 11,
   "konu": "Atombau",
   "baslik": "Materyalin adı",
   "link": "https://..."
