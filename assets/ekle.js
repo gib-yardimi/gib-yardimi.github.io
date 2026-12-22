@@ -6,7 +6,7 @@
   "use strict";
 
   // sunucu/Kod.gs dağıtımının /exec ile biten adresi. Boşsa ekleme için de giriş gerekir.
-  var SUNUCU = "";
+  var SUNUCU = "https://script.google.com/macros/s/AKfycbxO3cRRIhLBdcFVpfMnPMVgaJxc8lA_6-vH6dxmDntDFF2se4kuD_oshFmSBJVvXA4t/exec";
   var DEPO = "https://api.github.com/repos/gib-yardimi/gib-yardimi.github.io";
   var DAL = "main";
   var YONETICI = "gib-yardimi"; // Silme bölümü yalnızca bu hesapta görünür.
