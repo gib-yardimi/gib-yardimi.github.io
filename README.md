@@ -5,11 +5,7 @@ IELEV'de okuyan GIB öğrencilerine fen bilimleri derslerinde yardım edecek bir
 
 Bu site ve GitHub deposu herkese açıktır. Buraya eklenen her şeyi internetteki herkes görebilir. Silinen dosyalar da deponun geçmişinde kalabilir.
 
-**Materyal eklemeden önce:**
-
-- Materyali hazırlayan veya paylaşan öğretmenden izin al. Materyalin Google Classroom'da paylaşılmış olması, burada yayımlanabileceği anlamına gelmez.
-- İzin alamadıysan veya emin değilsen materyali ekleme.
-- Dosyanın içini, adını ve ekran görüntülerini kişisel bilgilere karşı kontrol et.
+Materyal eklemeden önce dosyanın içini, adını ve ekran görüntülerini kişisel bilgilere karşı kontrol et.
 
 **Asla ekleme:**
 
