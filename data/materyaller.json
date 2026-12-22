@@ -4,7 +4,7 @@
     "sinif": 11,
     "konu": "Atombau",
     "baslik": "BEISPIEL: Arbeitsblatt zum Atombau",
-    "link": "https://example.com/",
+    "link": "dosyalar/ornek.pdf",
     "ornek": true
   },
   {
@@ -12,7 +12,7 @@
     "sinif": 12,
     "konu": "Säuren und Basen",
     "baslik": "BEISPIEL: Zusammenfassung zu Säuren und Basen",
-    "link": "https://example.com/",
+    "link": "dosyalar/ornek.pdf",
     "ornek": true
   },
   {
@@ -20,7 +20,7 @@
     "sinif": 11,
     "konu": "Zellbiologie",
     "baslik": "BEISPIEL: Arbeitsblatt zum Aufbau der Zelle",
-    "link": "https://example.com/",
+    "link": "dosyalar/ornek.pdf",
     "ornek": true
   },
   {
@@ -28,7 +28,7 @@
     "sinif": 12,
     "konu": "Genetik",
     "baslik": "BEISPIEL: Zusammenfassung zur Genetik",
-    "link": "https://example.com/",
+    "link": "dosyalar/ornek.pdf",
     "ornek": true
   },
   {
@@ -36,7 +36,7 @@
     "sinif": 11,
     "konu": "Forces",
     "baslik": "SAMPLE: Worksheet on forces",
-    "link": "https://example.com/",
+    "link": "dosyalar/ornek.pdf",
     "ornek": true
   },
   {
@@ -44,7 +44,7 @@
     "sinif": 12,
     "konu": "Electricity",
     "baslik": "SAMPLE: Summary of electric circuits",
-    "link": "https://example.com/",
+    "link": "dosyalar/ornek.pdf",
     "ornek": true
   }
 ]
