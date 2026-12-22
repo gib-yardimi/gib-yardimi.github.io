@@ -7,6 +7,8 @@
   <meta name="description" content="Materialien für den Biologieunterricht der GIB-Schülerinnen und -Schüler am IELEV.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/materyaller.css">
+  <script src="assets/materyaller.js" defer></script>
 </head>
 <body class="biyoloji">
   <a class="skip" href="#main" lang="tr">İçeriğe geç</a>
@@ -36,32 +38,10 @@
       </div>
     </div>
 
-    <!--
-      TAHMİN: Üç bölümün başlıkları geçicidir. Konuya veya sınıfa göre de ayrılabilir.
-
-      Materyal listesi örneği:
-      <ul class="materials">
-        <li><a href="LINK">LINK</a></li>
-      </ul>
-    -->
+    <!-- Liste data/materyaller.json dosyasından gelir. Materyal eklemek için data/README.md dosyasına bakın. -->
     <div class="wrap">
-      <section class="group">
-        <h2>Präsentationen</h2>
-        <!-- BOŞ YER: Materyal gelince alttaki satırı silip yerine listeyi koyun. -->
-        <p class="empty">Noch leer. Hier kommt Material hin.</p>
-      </section>
-
-      <section class="group">
-        <h2>Arbeitsblätter</h2>
-        <!-- BOŞ YER: Materyal gelince alttaki satırı silip yerine listeyi koyun. -->
-        <p class="empty">Noch leer. Hier kommt Material hin.</p>
-      </section>
-
-      <section class="group">
-        <h2>Weitere Materialien</h2>
-        <!-- BOŞ YER: Materyal gelince alttaki satırı silip yerine listeyi koyun. -->
-        <p class="empty">Noch leer. Hier kommt Material hin.</p>
-      </section>
+      <div data-materyaller data-ders="biyoloji"><p>Wird geladen …</p></div>
+      <noscript><p class="empty">Bitte aktiviere JavaScript, um die Materialien zu sehen.</p></noscript>
     </div>
   </main>
 
