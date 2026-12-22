@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <!-- Bu sayfada GitHub anahtarı girildiği için yalnızca sitenin kendi kodu çalışır ve yalnızca GitHub'a bağlanılır. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Konu ve materyal ekle | GIB Fen Bilimleri</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/ekle.css">
+  <script src="assets/ekle.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">İçeriğe geç</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="index.html">GIB Fen Bilimleri</a>
+      <nav aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Ana sayfa</a></li>
+          <li><a href="kimya.html">Kimya</a></li>
+          <li><a href="biyoloji.html">Biyoloji</a></li>
+          <li><a href="fizik.html">Fizik</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap ekle">
+      <h1 id="sayfa-basligi">Konu ve materyal ekle</h1>
+      <noscript><p class="empty">Bu sayfa için tarayıcında JavaScript açık olmalıdır.</p></noscript>
+
+      <form id="giris" hidden>
+        <p>Bu sayfayı yalnızca site deposuna yazma izni olanlar kullanabilir. Giriş için bir GitHub erişim anahtarı gerekir. Anahtarı bir kez oluşturman yeterlidir:</p>
+        <ol>
+          <li><a href="https://github.com/settings/personal-access-tokens/new?name=GIB+materyal+ekleme&amp;description=Siteye+materyal+eklemek+icin&amp;target_name=gib-yardimi&amp;expires_in=90&amp;contents=write" target="_blank" rel="noopener noreferrer">GitHub'da anahtar oluşturma sayfasını aç</a>. <code>gib-yardimi</code> hesabıyla giriş yapmış olmalısın.</li>
+          <li>"Repository access" bölümünde <strong>Only select repositories</strong> seçeneğini işaretle ve yalnızca <code>gib-yardimi.github.io</code> deposunu seç.</li>
+          <li>"Permissions" bölümünde <strong>Contents: Read and write</strong> yazdığını kontrol et ve <strong>Generate token</strong> düğmesine bas.</li>
+          <li>Çıkan anahtarı kopyalayıp buraya yapıştır.</li>
+        </ol>
+        <label for="anahtar">Erişim anahtarı</label>
+        <input id="anahtar" type="password" autocomplete="off" spellcheck="false" required>
+        <label class="onay"><input id="hatirla" type="checkbox"> <span>Bu cihazda hatırla. Ortak bilgisayarda işaretleme.</span></label>
+        <p class="not">Anahtar bir şifre gibidir, kimseyle paylaşma. Yalnızca bu tarayıcıda saklanır ve yalnızca GitHub'a gönderilir.</p>
+        <button type="submit">Giriş yap</button>
+      </form>
+
+      <div id="yonetim" hidden>
+        <p class="hesap"><span id="hesap"></span> <button type="button" id="cikis" class="ikincil">Çıkış yap</button></p>
+        <nav class="bolumler" aria-label="Ne eklemek istiyorsun?">
+          <a href="#konu">Konu ekle</a>
+          <a href="#materyal">Materyal ekle</a>
+        </nav>
+      </div>
+
+      <form id="konu-formu" aria-label="Konu ekle" hidden>
+        <p>Yeni bir konu başlığı aç. Konu, içinde materyal olmasa da ders sayfasında görünür.</p>
+        <div class="ikili">
+          <div>
+            <label for="k-ders">Ders</label>
+            <select id="k-ders" required>
+              <option value="">Seç</option>
+              <option value="kimya">Kimya</option>
+              <option value="biyoloji">Biyoloji</option>
+              <option value="fizik">Fizik</option>
+            </select>
+          </div>
+          <div>
+            <label for="k-sinif">Sınıf</label>
+            <select id="k-sinif" required>
+              <option value="">Seç</option>
+              <option value="11">11. sınıf</option>
+              <option value="12">12. sınıf</option>
+            </select>
+          </div>
+        </div>
+        <label for="k-konu">Konunun adı</label>
+        <input id="k-konu" maxlength="80" autocomplete="off" aria-describedby="k-not" required>
+        <p class="not" id="k-not">Kimya ve Biyoloji için Almanca, Fizik için İngilizce yaz.</p>
+        <button type="submit">Konuyu ekle</button>
+      </form>
+
+      <form id="materyal-formu" aria-label="Materyal ekle" hidden>
+        <p>Var olan bir konunun altına dosya veya link ekle.</p>
+        <div class="ikili">
+          <div>
+            <label for="ders">Ders</label>
+            <select id="ders" required>
+              <option value="">Seç</option>
+              <option value="kimya">Kimya</option>
+              <option value="biyoloji">Biyoloji</option>
+              <option value="fizik">Fizik</option>
+            </select>
+          </div>
+          <div>
+            <label for="sinif">Sınıf</label>
+            <select id="sinif" required>
+              <option value="">Seç</option>
+              <option value="11">11. sınıf</option>
+              <option value="12">12. sınıf</option>
+            </select>
+          </div>
+        </div>
+        <label for="konu">Konu</label>
+        <select id="konu" aria-describedby="konu-not" required></select>
+        <p class="not" id="konu-not">Aradığın konu yoksa önce <a href="#konu">konu ekle</a>.</p>
+        <label for="baslik">Başlık</label>
+        <input id="baslik" maxlength="150" autocomplete="off" required>
+
+        <fieldset>
+          <legend>Materyal</legend>
+          <label class="onay"><input type="radio" name="tur" value="dosya" checked> <span>Dosya yükle</span></label>
+          <label class="onay"><input type="radio" name="tur" value="link"> <span>Link ver</span></label>
+          <div id="dosya-alani">
+            <label for="dosya">PDF veya resim, en fazla 25 MB</label>
+            <input id="dosya" type="file" accept=".pdf,.png,.jpg,.jpeg,.gif,.webp" required>
+          </div>
+          <div id="link-alani" hidden>
+            <label for="link">Herkese açık link</label>
+            <input id="link" type="url" placeholder="https://" disabled required>
+          </div>
+        </fieldset>
+
+        <label class="onay" id="ornek-alani" hidden><input id="ornek-sil" type="checkbox"> <span>Sitedeki örnek kayıtları da sil</span></label>
+        <label class="onay"><input id="onay" type="checkbox" required> <span>İçinde öğrenci adı, not veya Classroom kodu yok. Herkesin görebileceğini biliyorum.</span></label>
+        <button type="submit">Materyali ekle</button>
+      </form>
+
+      <p id="durum" role="status" hidden></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>IELEV'de okuyan GIB öğrencileri için.</p>
+    </div>
+  </footer>
+</body>
+</html>
