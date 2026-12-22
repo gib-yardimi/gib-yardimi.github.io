@@ -38,5 +38,13 @@
     "konu": "IB-Materialien",
     "baslik": "Handbuch",
     "link": "dosyalar/kimya-11-hl-handbuch.pdf"
+  },
+  {
+    "ders": "kimya",
+    "sinif": 11,
+    "seviye": "HL",
+    "konu": "IB-Materialien",
+    "baslik": "Datenheft",
+    "link": "dosyalar/kimya-11-hl-datenheft.pdf"
   }
 ]
