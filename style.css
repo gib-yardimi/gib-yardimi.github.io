@@ -68,6 +68,9 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 /* Ana sayfa */
 .intro { padding-block: clamp(2rem, 7vw, 4.5rem); }
 .intro h1 { font-size: clamp(2.25rem, 8vw, 4rem); max-width: 14ch; }
+@media (max-width: 40rem) {
+  .intro h1 { font-size: calc(clamp(2.25rem, 8vw, 4rem) - 10pt); }
+}
 .intro p { max-width: 38rem; margin-top: 1.25rem; }
 
 .portrait {
@@ -150,8 +153,8 @@ footer { border-top: 1px solid var(--line); color: var(--muted); }
 footer .wrap { padding-block: 1.5rem; }
 
 @media (min-width: 56rem) {
-  .intro { display: grid; grid-template-columns: 1fr 20rem; gap: 2.5rem; align-items: center; }
-  .portrait { margin: 0; }
+  .intro { display: grid; grid-template-columns: 1fr 20rem; column-gap: 2.5rem; }
+  .portrait { grid-area: 1 / 2 / span 2; align-self: center; margin: 0; }
 }
 
 @media (min-width: 48rem) {
