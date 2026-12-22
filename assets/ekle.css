@@ -1,7 +1,7 @@
 /* Materyal ekleme sayfası. Renkler style.css dosyasından gelir. */
 .ekle { padding-block: clamp(1.5rem, 5vw, 3rem); }
 .ekle h1 { font-size: clamp(2rem, 7vw, 3rem); margin-bottom: 1.5rem; }
-.ekle form, #yonetim, #durum { max-width: 36rem; }
+.ekle form, #yonetim, #silme, #durum { max-width: 36rem; }
 .ekle [hidden] { display: none !important; }
 .ekle ol { padding-left: 1.25rem; }
 .ekle li { margin-block: .5rem; }
@@ -49,3 +49,14 @@
 .bolumler a { padding-block: .6rem; border-bottom: 3px solid transparent; font-size: 1.125rem; text-decoration: none; }
 .bolumler a:hover { border-color: var(--line); }
 .bolumler a[aria-current] { border-color: var(--ink); font-weight: 700; }
+#silme h2 { margin-top: 2rem; font-size: 1.375rem; }
+#silme ul { margin: 0; padding: 0; list-style: none; }
+#silme .satir { display: flex; gap: 1rem; align-items: center; justify-content: space-between; margin: 0; padding-block: .4rem; border-bottom: 1px solid var(--line); }
+#silme .satir > :first-child { min-width: 0; overflow-wrap: anywhere; }
+#silme .konu-satiri { margin-top: 1.25rem; }
+#silme li { padding-left: 1rem; }
+.ekle button.tehlike { border-color: #b3261e; background: #b3261e; }
+#silme button { flex: none; margin: 0; padding: .3rem .9rem; border-color: #b3261e; background: var(--paper); color: #b3261e; }
+#sil-onay { max-width: min(28rem, calc(100vw - 2rem)); padding: 1.5rem; border: 2px solid var(--ink); border-radius: .5rem; color: var(--ink); overflow-wrap: anywhere; }
+#sil-onay::backdrop { background: rgb(20 33 61 / .5); }
+#sil-onay button { margin: 1.25rem .5rem 0 0; }

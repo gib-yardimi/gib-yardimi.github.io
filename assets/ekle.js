@@ -1,4 +1,4 @@
-// Konu ve materyal ekleme sayfası (ekle.html).
+// Konu ve materyal ekleme ve silme sayfası (ekle.html).
 // Site sabit dosyalardan oluştuğu için kayıtlar, girilen GitHub anahtarıyla doğrudan depoya yazılır.
 // Dosya ve data/materyaller.json aynı commit içinde değişir, böylece yarım kalmış kayıt oluşmaz.
 (function () {
@@ -6,6 +6,7 @@
 
   var DEPO = "https://api.github.com/repos/gib-yardimi/gib-yardimi.github.io";
   var DAL = "main";
+  var YONETICI = "gib-yardimi"; // Silme bölümü yalnızca bu hesapta görünür.
   var LISTE = "data/materyaller.json";
   var KONULAR = "data/konular.json";
   var ORNEK_DOSYA = "dosyalar/ornek.pdf";
@@ -25,6 +26,7 @@
     kutu.hidden = !yazi;
     kutu.className = tur || "";
     kutu.textContent = yazi || "";
+    if (yazi) kutu.scrollIntoView({ block: "nearest" });
     return kutu;
   }
 
@@ -104,7 +106,7 @@
   // Bir dersin, sınıfın ve seviyenin konuları: eklenen konular ve materyallerde geçen konular.
   function konulari(kaynak, ders, sinif, seviye) {
     var adlar = kaynak.konular.concat(kaynak.liste).filter(function (k) {
-      return k.ders === ders && String(k.sinif) === String(sinif) && (k.seviye || "HL") === seviye && k.konu;
+      return k.ders === ders && String(k.sinif) === String(sinif) && seviyesi(k) === seviye && k.konu;
     }).map(function (k) { return String(k.konu).trim(); });
     return Array.from(new Set(adlar)).sort(function (a, b) { return a.localeCompare(b, "de", { numeric: true }); });
   }
@@ -185,6 +187,62 @@
     });
   }
 
+  function seviyesi(kayit) { return kayit.seviye || "HL"; }
+
+  function ayniKonu(a, b) {
+    return a.ders === b.ders && String(a.sinif) === String(b.sinif) && seviyesi(a) === seviyesi(b) &&
+      String(a.konu).trim() === String(b.konu).trim();
+  }
+
+  function ayniMateryal(a, b) {
+    return ayniKonu(a, b) && a.baslik === b.baslik && a.link === b.link;
+  }
+
+  // Silinen materyallerin, başka bir kayıtta kullanılmayan dosyalarını da siler.
+  function silinecekDosyalar(hal, silinen, kalan) {
+    return istek(DEPO + "/git/trees/" + hal.agac + "?recursive=1").then(function (agac) {
+      return Array.from(new Set(silinen.map(function (m) { return m.link; }))).filter(function (yol) {
+        return /^dosyalar\//.test(yol) &&
+          !kalan.some(function (m) { return m.link === yol; }) &&
+          agac.tree.some(function (d) { return d.path === yol; });
+      }).map(function (yol) { return { path: yol, mode: "100644", type: "blob", sha: null }; });
+    });
+  }
+
+  function materyalSil(materyal) {
+    return yaz("Materyal sil: " + materyal.baslik, function (hal) {
+      var sira = hal.liste.findIndex(function (m) { return ayniMateryal(m, materyal); });
+      if (sira === -1) throw Hata("Bu materyal zaten silinmiş. Sayfayı yenile.");
+      var liste = hal.liste.filter(function (m, i) { return i !== sira; });
+      // Son materyali silinen konu, ayrıca silinene kadar listede boş olarak kalır.
+      var konuVar = hal.konular.concat(liste).some(function (k) { return ayniKonu(k, materyal); });
+      var konular = konuVar ? hal.konular : hal.konular.concat({
+        ders: materyal.ders, sinif: materyal.sinif, seviye: seviyesi(materyal), konu: materyal.konu
+      });
+      return silinecekDosyalar(hal, [hal.liste[sira]], liste).then(function (degisen) {
+        degisen.push({ path: LISTE, mode: "100644", type: "blob", content: json(liste) });
+        if (!konuVar) degisen.push({ path: KONULAR, mode: "100644", type: "blob", content: json(konular) });
+        return { liste: liste, konular: konular, degisen: degisen };
+      });
+    });
+  }
+
+  // adet: onay sorusunda gösterilen materyal sayısı. Arada yeni materyal eklendiyse silinmez.
+  function konuSil(konu, adet) {
+    return yaz("Konu sil: " + konu.konu, function (hal) {
+      var silinen = hal.liste.filter(function (m) { return ayniKonu(m, konu); });
+      var liste = hal.liste.filter(function (m) { return !ayniKonu(m, konu); });
+      var konular = hal.konular.filter(function (k) { return !ayniKonu(k, konu); });
+      if (!silinen.length && konular.length === hal.konular.length) throw Hata("Bu konu zaten silinmiş. Sayfayı yenile.");
+      if (silinen.length !== adet) throw Hata("Bu konudaki materyaller değişmiş. Sayfayı yenileyip yeniden dene.");
+      return silinecekDosyalar(hal, silinen, liste).then(function (degisen) {
+        degisen.push({ path: LISTE, mode: "100644", type: "blob", content: json(liste) });
+        degisen.push({ path: KONULAR, mode: "100644", type: "blob", content: json(konular) });
+        return { liste: liste, konular: konular, degisen: degisen };
+      });
+    });
+  }
+
   function secenek(deger, yazi) {
     var o = document.createElement("option");
     o.value = deger;
@@ -206,16 +264,75 @@
     if (al("ornek-alani").hidden) al("ornek-sil").checked = false;
   }
 
-  // Adresin sonundaki #konu veya #materyal hangi formun açık olduğunu belirler.
+  function silSatiri(etiket, sinif, ad, dugmeYazisi, soru, sil) {
+    var satir = document.createElement(etiket);
+    satir.className = "satir " + sinif;
+    var yazi = document.createElement(etiket === "li" ? "span" : "h3");
+    yazi.textContent = ad;
+    var dugme = document.createElement("button");
+    dugme.type = "button";
+    dugme.textContent = dugmeYazisi;
+    dugme.setAttribute("aria-label", dugmeYazisi + ": " + ad);
+    dugme.addEventListener("click", function () { silmeyiSor(ad, soru, sil); });
+    satir.append(yazi, dugme);
+    return satir;
+  }
+
+  function silmeListesiniGoster() {
+    var kutu = al("silme-listesi");
+    kutu.replaceChildren();
+    Array.from(al("ders").options).slice(1).forEach(function (ders) {
+      Array.from(al("sinif").options).slice(1).forEach(function (sinif) {
+        ["SL", "HL"].forEach(function (seviye) {
+          var konular = konulari(veri, ders.value, sinif.value, seviye);
+          if (!konular.length) return;
+          var baslik = document.createElement("h2");
+          baslik.textContent = ders.textContent + ", " + sinif.textContent + " " + seviye;
+          kutu.append(baslik);
+          konular.forEach(function (ad) {
+            var konu = { ders: ders.value, sinif: Number(sinif.value), seviye: seviye, konu: ad };
+            var icindekiler = veri.liste.filter(function (m) { return ayniKonu(m, konu); });
+            var soru = icindekiler.length
+              ? "\"" + ad + "\" konusu ve içindeki " + icindekiler.length + " materyal silinsin mi?"
+              : "\"" + ad + "\" konusu silinsin mi?";
+            kutu.append(silSatiri("div", "konu-satiri", ad, "Konuyu sil", soru, function () {
+              return konuSil(konu, icindekiler.length);
+            }));
+            var ul = document.createElement("ul");
+            icindekiler.forEach(function (m) {
+              ul.append(silSatiri("li", "", m.baslik, "Sil", "\"" + m.baslik + "\" silinsin mi?", function () { return materyalSil(m); }));
+            });
+            kutu.append(ul);
+          });
+        });
+      });
+    });
+    if (!kutu.children.length) kutu.textContent = "Silinecek konu veya materyal yok.";
+  }
+
+  var onaylanan = null;
+
+  function silmeyiSor(ad, soru, sil) {
+    onaylanan = { ad: ad, sil: sil };
+    al("sil-soru").textContent = soru;
+    al("sil-onay").showModal();
+    al("sil-hayir").focus();
+  }
+
+  // Adresin sonundaki #konu, #materyal veya #sil hangi bölümün açık olduğunu belirler.
   function bolumGoster() {
     var girildi = kullanici !== null;
-    var konu = location.hash === "#konu";
+    var yonetici = girildi && kullanici.login === YONETICI;
+    var bolum = location.hash === "#konu" ? "#konu" : location.hash === "#sil" && yonetici ? "#sil" : "#materyal";
     al("giris").hidden = girildi;
     al("yonetim").hidden = !girildi;
-    al("konu-formu").hidden = !girildi || !konu;
-    al("materyal-formu").hidden = !girildi || konu;
+    al("konu-formu").hidden = !girildi || bolum !== "#konu";
+    al("materyal-formu").hidden = !girildi || bolum !== "#materyal";
+    al("silme").hidden = !girildi || bolum !== "#sil";
+    al("sil-sekmesi").hidden = !yonetici;
+    if (bolum === "#sil") silmeListesiniGoster();
     document.querySelectorAll(".bolumler a").forEach(function (a) {
-      if ((a.hash === "#konu") === konu) a.setAttribute("aria-current", "page");
+      if (a.hash === bolum) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
   }
@@ -289,6 +406,17 @@
     durum("Çıkış yapıldı. Anahtar bu tarayıcıdan silindi.");
   });
 
+  al("sil-hayir").addEventListener("click", function () { al("sil-onay").close(); });
+  al("sil-evet").addEventListener("click", function () {
+    var secilen = onaylanan;
+    al("sil-onay").close();
+    calistir(al("silme"), "Siliniyor, sayfayı kapatma…", secilen.sil, function () {
+      konulariGoster();
+      silmeListesiniGoster();
+      durum("\"" + secilen.ad + "\" silindi. Bir iki dakika içinde siteden kalkar.", "tamam");
+    }, "Silinemedi. ");
+  });
+
   al("ders").addEventListener("change", konulariGoster);
   al("sinif").addEventListener("change", konulariGoster);
   al("seviye").addEventListener("change", konulariGoster);
@@ -299,12 +427,12 @@
   document.querySelectorAll("[name=tur]").forEach(function (r) { r.addEventListener("change", turDegisti); });
 
   // Kayıt sürerken düğmeleri kapatır, bitince sonucu yazar.
-  function calistir(form, bekleme, is, bitince) {
-    var dugmeler = [form.querySelector("[type=submit]"), al("cikis")];
+  function calistir(alan, bekleme, is, bitince, hataBasi) {
+    var dugmeler = Array.from(alan.querySelectorAll("button")).concat(al("cikis"));
     dugmeler.forEach(function (d) { d.disabled = true; });
     durum(bekleme);
     is().then(bitince).catch(function (h) {
-      durum("Eklenemedi. " + h.message, "hata");
+      durum((hataBasi || "Eklenemedi. ") + h.message, "hata");
     }).then(function () {
       dugmeler.forEach(function (d) { d.disabled = false; });
     });
