@@ -30,5 +30,13 @@
     "konu": "Prüfungen und ihre Lösungen",
     "baslik": "Klassenarbeit 1 Paper 2 Lösung",
     "link": "dosyalar/kimya-11-klassenarbeit-1-paper-2-losung.pdf"
+  },
+  {
+    "ders": "kimya",
+    "sinif": 11,
+    "seviye": "HL",
+    "konu": "IB-Materialien",
+    "baslik": "Handbuch",
+    "link": "dosyalar/kimya-11-hl-handbuch.pdf"
   }
 ]
