@@ -48,7 +48,7 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
   gap: 0 2rem;
   padding-block: .5rem;
 }
-.brand { font-weight: 700; text-decoration: none; padding-block: .6rem; }
+.brand { display: flex; align-items: center; gap: .6rem; font-weight: 700; text-decoration: none; padding-block: .25rem; }
 .top ul {
   display: flex;
   gap: clamp(1rem, 4vw, 1.75rem);
