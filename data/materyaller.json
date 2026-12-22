@@ -2,49 +2,8 @@
   {
     "ders": "kimya",
     "sinif": 11,
-    "konu": "Atombau",
-    "baslik": "BEISPIEL: Arbeitsblatt zum Atombau",
-    "link": "dosyalar/ornek.pdf",
-    "ornek": true
-  },
-  {
-    "ders": "kimya",
-    "sinif": 12,
-    "konu": "Säuren und Basen",
-    "baslik": "BEISPIEL: Zusammenfassung zu Säuren und Basen",
-    "link": "dosyalar/ornek.pdf",
-    "ornek": true
-  },
-  {
-    "ders": "biyoloji",
-    "sinif": 11,
-    "konu": "Zellbiologie",
-    "baslik": "BEISPIEL: Arbeitsblatt zum Aufbau der Zelle",
-    "link": "dosyalar/ornek.pdf",
-    "ornek": true
-  },
-  {
-    "ders": "biyoloji",
-    "sinif": 12,
-    "konu": "Genetik",
-    "baslik": "BEISPIEL: Zusammenfassung zur Genetik",
-    "link": "dosyalar/ornek.pdf",
-    "ornek": true
-  },
-  {
-    "ders": "fizik",
-    "sinif": 11,
-    "konu": "Forces",
-    "baslik": "SAMPLE: Worksheet on forces",
-    "link": "dosyalar/ornek.pdf",
-    "ornek": true
-  },
-  {
-    "ders": "fizik",
-    "sinif": 12,
-    "konu": "Electricity",
-    "baslik": "SAMPLE: Summary of electric circuits",
-    "link": "dosyalar/ornek.pdf",
-    "ornek": true
+    "konu": "Prüfungen und ihre Lösungen",
+    "baslik": "Klassenarbeit 1 Paper 1",
+    "link": "dosyalar/kimya-11-klassenarbeit-1-paper-1.pdf"
   }
 ]
