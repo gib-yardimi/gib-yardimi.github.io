@@ -21,7 +21,7 @@ Bütün materyaller bu klasördeki `materyaller.json` dosyasındadır. Kayıtlar
 
 Yeni konular `konular.json` dosyasında `ders`, `sinif`, `seviye` ve `konu` alanlarıyla tutulur. Materyali olmayan konular da ders sayfasında görünür.
 
-Yönetici, aynı sayfanın "Sil" bölümünden konu ve materyal silebilir. Bir konu silinince içindeki materyaller ve dosyaları da silinir.
+Ekleme için giriş gerekmez, eklenenler hemen yayınlanır (kurulumu: `sunucu/README.md`). Yönetici, aynı sayfanın "Sil" bölümünden konu ve materyal silebilir. Bir konu silinince içindeki materyaller ve dosyaları da silinir.
 
 ## Site içinde açılan dosyalar
 

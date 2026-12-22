@@ -1,16 +1,20 @@
 // Konu ve materyal ekleme ve silme sayfası (ekle.html).
-// Site sabit dosyalardan oluştuğu için kayıtlar, girilen GitHub anahtarıyla doğrudan depoya yazılır.
+// Yönetici giriş yaptıysa kayıtlar, girilen GitHub anahtarıyla doğrudan depoya yazılır.
+// Giriş yapılmadıysa ekleme isteği, anahtarı gizli tutan SUNUCU koduna (sunucu/Kod.gs) gönderilir.
 // Dosya ve data/materyaller.json aynı commit içinde değişir, böylece yarım kalmış kayıt oluşmaz.
 (function () {
   "use strict";
 
+  // sunucu/Kod.gs dağıtımının /exec ile biten adresi. Boşsa ekleme için de giriş gerekir.
+  var SUNUCU = "";
   var DEPO = "https://api.github.com/repos/gib-yardimi/gib-yardimi.github.io";
   var DAL = "main";
   var YONETICI = "gib-yardimi"; // Silme bölümü yalnızca bu hesapta görünür.
   var LISTE = "data/materyaller.json";
   var KONULAR = "data/konular.json";
   var ORNEK_DOSYA = "dosyalar/ornek.pdf";
-  var EN_BUYUK = 25 * 1024 * 1024;
+  var EN_BUYUK_MB = 25;
+  var MISAFIR_EN_BUYUK_MB = 15; // sunucu/Kod.gs içindeki EN_BUYUK ile aynı olmalı
   // SVG bilerek yok: içinde kod çalışabilir ve bu sayfadaki anahtara ulaşabilir.
   var UZANTILAR = ["pdf", "png", "jpg", "jpeg", "gif", "webp"];
   var SAKLAMA = "gib-materyal-anahtari";
@@ -56,6 +60,53 @@
         throw Hata("GitHub bu işleme izin vermedi. Anahtarda gib-yardimi.github.io deposunun seçili ve Contents izninin \"Read and write\" olduğunu kontrol et.", yanit.status);
       }
       throw Hata("GitHub bir hata döndürdü (" + yanit.status + "). Biraz sonra yeniden dene.", yanit.status);
+    });
+  }
+
+  // Girişsiz ekleme isteğini gönderir. text/plain, tarayıcının Apps Script'in desteklemediği ön isteği yapmaması içindir.
+  function sunucuyaGonder(govde) {
+    return fetch(SUNUCU, {
+      method: "POST",
+      credentials: "omit",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(govde)
+    }).then(function (yanit) {
+      if (!yanit.ok) throw new Error("HTTP " + yanit.status);
+      return yanit.json();
+    }).catch(function () {
+      // İstek ulaşmış olabilir; aynı kaydın iki kez eklenmemesi için önce kontrol istenir.
+      throw Hata("Sunucudan yanıt alınamadı. Yeniden denemeden önce bir iki dakika bekleyip ders sayfasında eklenip eklenmediğine bak.");
+    }).then(function (sonuc) {
+      if (sonuc.hata) throw Hata(sonuc.hata);
+      return sonuc.kayit;
+    });
+  }
+
+  function misafirKonuKaydet(konu) {
+    return sunucuyaGonder(Object.assign({ islem: "konu" }, konu)).then(function (k) { veri.konular.push(k); });
+  }
+
+  function misafirMateryalKaydet(kayit, dosya) {
+    return (dosya ? base64(dosya) : Promise.resolve(null)).then(function (icerik) {
+      var govde = Object.assign({ islem: "materyal" }, kayit);
+      if (dosya) govde.dosya = { ad: "dosya." + uzanti(dosya.name), icerik: icerik };
+      return sunucuyaGonder(govde);
+    }).then(function (k) { veri.liste.push(k); });
+  }
+
+  // Giriş yapılmadığında konu listesi sitenin kendi dosyalarından okunur.
+  function siteVerisi() {
+    return Promise.all(["materyaller", "konular"].map(function (ad) {
+      return fetch("data/" + ad + ".json", { cache: "no-cache" }).then(function (yanit) {
+        if (!yanit.ok) throw new Error("HTTP " + yanit.status);
+        return yanit.json();
+      });
+    })).then(function (s) {
+      if (kullanici) return;
+      veri = { liste: s[0], konular: s[1] };
+      konulariGoster();
+    }).catch(function () {
+      durum("Konular yüklenemedi. Sayfayı yenile.", "hata");
     });
   }
 
@@ -260,7 +311,7 @@
     konular.forEach(function (k) { al("konu").append(secenek(k, k)); });
     al("konu").disabled = !konular.length;
     al("konu").value = konular.indexOf(onceki) === -1 ? "" : onceki;
-    al("ornek-alani").hidden = !veri.liste.some(function (k) { return k.ornek === true; });
+    al("ornek-alani").hidden = !kullanici || !veri.liste.some(function (k) { return k.ornek === true; });
     if (al("ornek-alani").hidden) al("ornek-sil").checked = false;
   }
 
@@ -323,14 +374,21 @@
   function bolumGoster() {
     var girildi = kullanici !== null;
     var yonetici = girildi && kullanici.login === YONETICI;
-    var bolum = location.hash === "#konu" ? "#konu" : location.hash === "#sil" && yonetici ? "#sil" : "#materyal";
-    al("giris").hidden = girildi;
-    al("yonetim").hidden = !girildi;
-    al("konu-formu").hidden = !girildi || bolum !== "#konu";
-    al("materyal-formu").hidden = !girildi || bolum !== "#materyal";
-    al("silme").hidden = !girildi || bolum !== "#sil";
-    al("sil-sekmesi").hidden = !yonetici;
-    if (bolum === "#sil") silmeListesiniGoster();
+    var ekleyebilir = girildi || SUNUCU !== "";
+    // Üçüncü sekme yöneticide "Sil", giriş yapmamış kişide giriş formudur.
+    var silSekmesi = yonetici || !girildi;
+    var bolum = location.hash === "#konu" ? "#konu" : location.hash === "#sil" && silSekmesi ? "#sil" : "#materyal";
+    al("giris").hidden = girildi || (ekleyebilir && bolum !== "#sil");
+    al("yonetim").hidden = !ekleyebilir;
+    al("cikis").hidden = !girildi;
+    al("hesap").textContent = girildi ? kullanici.login + " olarak giriş yapıldı." : "Eklemek için giriş yapman gerekmez. Eklediklerin hemen yayınlanır.";
+    al("sinir").textContent = sinirMB();
+    al("konu-formu").hidden = !ekleyebilir || bolum !== "#konu";
+    al("materyal-formu").hidden = !ekleyebilir || bolum !== "#materyal";
+    al("silme").hidden = !yonetici || bolum !== "#sil";
+    al("sil-sekmesi").hidden = !silSekmesi;
+    al("sil-sekmesi").textContent = yonetici ? "Sil" : "Yönetici";
+    if (yonetici && bolum === "#sil") silmeListesiniGoster();
     document.querySelectorAll(".bolumler a").forEach(function (a) {
       if (a.hash === bolum) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
@@ -351,6 +409,7 @@
     sessionStorage.removeItem(SAKLAMA);
     localStorage.removeItem(SAKLAMA);
     al("anahtar").value = "";
+    konulariGoster();
     bolumGoster();
   }
 
@@ -365,7 +424,6 @@
       veri = s[2];
       (hatirla ? localStorage : sessionStorage).setItem(SAKLAMA, deger);
       al("anahtar").value = "";
-      al("hesap").textContent = kullanici.login + " olarak giriş yapıldı.";
       konulariGoster();
       bolumGoster();
       durum("");
@@ -374,8 +432,11 @@
       if (h.kod === 401 || h.kod === 403 || h.kod === 404) anahtariSil();
       bolumGoster();
       durum(h.message, "hata");
+      if (SUNUCU && !kullanici && !veri.konular.length) siteVerisi();
     });
   }
+
+  function sinirMB() { return kullanici ? EN_BUYUK_MB : MISAFIR_EN_BUYUK_MB; }
 
   function denetle(kayit, dosya) {
     if (!kayit.baslik) return "Başlık boş olamaz.";
@@ -383,7 +444,7 @@
       if (UZANTILAR.indexOf(uzanti(dosya.name)) === -1) {
         return "Yalnızca PDF ve resim yüklenebilir. Word veya PowerPoint dosyasını önce PDF olarak kaydet.";
       }
-      if (dosya.size > EN_BUYUK) return "Dosya 25 MB'tan büyük. Google Drive'a yükleyip linkini ekleyebilirsin.";
+      if (dosya.size > sinirMB() * 1024 * 1024) return "Dosya " + sinirMB() + " MB'tan büyük. Google Drive'a yükleyip linkini ekleyebilirsin.";
       if (!dosya.size) return "Dosya boş.";
       return "";
     }
@@ -454,7 +515,7 @@
       konu: al("k-konu").value.trim()
     };
     if (!konu.konu) return void durum("Konunun adı boş olamaz.", "hata");
-    calistir(e.target, "Konu ekleniyor, sayfayı kapatma…", function () { return konuKaydet(konu); }, function () {
+    calistir(e.target, "Konu ekleniyor, sayfayı kapatma…", function () { return kullanici ? konuKaydet(konu) : misafirKonuKaydet(konu); }, function () {
       al("k-konu").value = "";
       // Materyal formu yeni konu seçili olarak hazır bekler.
       al("ders").value = konu.ders;
@@ -482,7 +543,7 @@
     if (sorun) return void durum(sorun, "hata");
     var bekleme = dosya ? "Dosya yükleniyor, sayfayı kapatma…" : "Materyal ekleniyor, sayfayı kapatma…";
     calistir(e.target, bekleme, function () {
-      return materyalKaydet(kayit, dosya, al("ornek-sil").checked);
+      return kullanici ? materyalKaydet(kayit, dosya, al("ornek-sil").checked) : misafirMateryalKaydet(kayit, dosya);
     }, function () {
       ["baslik", "dosya", "link"].forEach(function (id) { al(id).value = ""; });
       al("onay").checked = false;
@@ -494,5 +555,8 @@
   turDegisti();
   var kayitli = localStorage.getItem(SAKLAMA) || sessionStorage.getItem(SAKLAMA);
   if (kayitli) girisYap(kayitli, localStorage.getItem(SAKLAMA) !== null);
-  else bolumGoster();
+  else {
+    bolumGoster();
+    if (SUNUCU) siteVerisi();
+  }
 })();
