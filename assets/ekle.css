@@ -1,7 +1,7 @@
 /* Materyal ekleme sayfası. Renkler style.css dosyasından gelir. */
 .ekle { padding-block: clamp(1.5rem, 5vw, 3rem); }
 .ekle h1 { font-size: clamp(2rem, 7vw, 3rem); margin-bottom: 1.5rem; }
-.ekle form, #durum { max-width: 36rem; }
+.ekle form, #yonetim, #durum { max-width: 36rem; }
 .ekle [hidden] { display: none !important; }
 .ekle ol { padding-left: 1.25rem; }
 .ekle li { margin-block: .5rem; }
@@ -45,3 +45,7 @@
 #durum { margin-top: 1.5rem; padding: 1rem; border: 2px solid var(--line); border-radius: .5rem; overflow-wrap: anywhere; }
 #durum.hata { border-color: #b3261e; }
 #durum.tamam { border-color: #1d7a3e; }
+.bolumler { display: flex; gap: 1.5rem; margin-block: 1.5rem; border-bottom: 1px solid var(--line); }
+.bolumler a { padding-block: .6rem; border-bottom: 3px solid transparent; font-size: 1.125rem; text-decoration: none; }
+.bolumler a:hover { border-color: var(--line); }
+.bolumler a[aria-current] { border-color: var(--ink); font-weight: 700; }

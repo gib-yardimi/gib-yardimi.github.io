@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <meta name="referrer" content="no-referrer">
-  <title>Materyal ekle | GIB Fen Bilimleri</title>
+  <title>Konu ve materyal ekle | GIB Fen Bilimleri</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="assets/ekle.css">
@@ -31,7 +31,7 @@
 
   <main id="main">
     <div class="wrap ekle">
-      <h1>Materyal ekle</h1>
+      <h1 id="sayfa-basligi">Konu ve materyal ekle</h1>
       <noscript><p class="empty">Bu sayfa için tarayıcında JavaScript açık olmalıdır.</p></noscript>
 
       <form id="giris" hidden>
@@ -49,8 +49,43 @@
         <button type="submit">Giriş yap</button>
       </form>
 
-      <form id="form" hidden>
+      <div id="yonetim" hidden>
         <p class="hesap"><span id="hesap"></span> <button type="button" id="cikis" class="ikincil">Çıkış yap</button></p>
+        <nav class="bolumler" aria-label="Ne eklemek istiyorsun?">
+          <a href="#konu">Konu ekle</a>
+          <a href="#materyal">Materyal ekle</a>
+        </nav>
+      </div>
+
+      <form id="konu-formu" aria-label="Konu ekle" hidden>
+        <p>Yeni bir konu başlığı aç. Konu, içinde materyal olmasa da ders sayfasında görünür.</p>
+        <div class="ikili">
+          <div>
+            <label for="k-ders">Ders</label>
+            <select id="k-ders" required>
+              <option value="">Seç</option>
+              <option value="kimya">Kimya</option>
+              <option value="biyoloji">Biyoloji</option>
+              <option value="fizik">Fizik</option>
+            </select>
+          </div>
+          <div>
+            <label for="k-sinif">Sınıf</label>
+            <select id="k-sinif" required>
+              <option value="">Seç</option>
+              <option value="11">11. sınıf</option>
+              <option value="12">12. sınıf</option>
+            </select>
+          </div>
+        </div>
+        <label for="k-konu">Konunun adı</label>
+        <input id="k-konu" maxlength="80" autocomplete="off" aria-describedby="k-not" required>
+        <p class="not" id="k-not">Kimya ve Biyoloji için Almanca, Fizik için İngilizce yaz.</p>
+        <button type="submit">Konuyu ekle</button>
+      </form>
+
+      <form id="materyal-formu" aria-label="Materyal ekle" hidden>
+        <p>Var olan bir konunun altına dosya veya link ekle.</p>
         <div class="ikili">
           <div>
             <label for="ders">Ders</label>
@@ -71,9 +106,8 @@
           </div>
         </div>
         <label for="konu">Konu</label>
-        <input id="konu" list="konular" maxlength="80" autocomplete="off" aria-describedby="konu-not" required>
-        <datalist id="konular"></datalist>
-        <p class="not" id="konu-not">Kimya ve Biyoloji için Almanca, Fizik için İngilizce yaz. Var olan konular yazarken önerilir.</p>
+        <select id="konu" aria-describedby="konu-not" required></select>
+        <p class="not" id="konu-not">Aradığın konu yoksa önce <a href="#konu">konu ekle</a>.</p>
         <label for="baslik">Başlık</label>
         <input id="baslik" maxlength="150" autocomplete="off" required>
 
@@ -93,7 +127,7 @@
 
         <label class="onay" id="ornek-alani" hidden><input id="ornek-sil" type="checkbox"> <span>Sitedeki örnek kayıtları da sil</span></label>
         <label class="onay"><input id="onay" type="checkbox" required> <span>İçinde öğrenci adı, not veya Classroom kodu yok. Herkesin görebileceğini biliyorum.</span></label>
-        <button type="submit" id="gonder">Siteye ekle</button>
+        <button type="submit">Materyali ekle</button>
       </form>
 
       <p id="durum" role="status" hidden></p>
