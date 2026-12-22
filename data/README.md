@@ -13,7 +13,7 @@ Bütün materyaller bu klasördeki `materyaller.json` dosyasındadır. Kayıtlar
 }
 ```
 
-- `ders`: `kimya`, `biyoloji` veya `fizik`.
+- `ders`: `kimya`, `biyoloji`, `fizik` veya `matematik`.
 - `seviye`: `SL` veya `HL`. Yazılmazsa HL sayılır.
 - `konu`: Aynı konudaki materyallerde aynı şekilde yazılmalıdır, yoksa ayrı başlıklar oluşur.
 - `link`: Dosyanın herkese açık linki veya bu depodaki yolu, örneğin `dosyalar/atombau.pdf`. Google Classroom linkleri kabul edilmez.

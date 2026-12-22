@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mathematics | GIB Sayısal</title>
+  <meta name="description" content="Mathematics materials for GIB students at IELEV.">
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=11">
+  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="assets/materyaller.css?v=11">
+  <link rel="stylesheet" href="assets/goruntuleyici.css?v=11">
+  <script src="assets/materyaller.js?v=11" defer></script>
+  <script src="assets/goruntuleyici.js?v=11" defer></script>
+</head>
+<body class="matematik">
+  <a class="skip" href="#main" lang="tr">İçeriğe geç</a>
+  <!-- TAHMİN: Menü ve alt bilgi her sayfada Türkçe. -->
+  <header class="top" lang="tr">
+    <div class="wrap">
+      <a class="brand" href="index.html">GIB Sayısal</a>
+      <nav aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Ana sayfa</a></li>
+          <li><a href="kimya.html">Kimya</a></li>
+          <li><a href="biyoloji.html">Biyoloji</a></li>
+          <li><a href="fizik.html">Fizik</a></li>
+          <li><a href="matematik.html" aria-current="page">Matematik</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="head">
+      <div class="wrap">
+        <div>
+          <h1>Mathematics</h1>
+          <p>Find the materials for your mathematics lessons here.</p>
+        </div>
+        <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M12 34C18 24 24 22 34 22H88M38 22C38 50 34 68 22 82M66 22V66C66 80 76 84 86 74"/></svg>
+      </div>
+    </div>
+
+    <!-- Liste data/materyaller.json dosyasından gelir. Materyal eklemek için data/README.md dosyasına bakın. -->
+    <div class="wrap">
+      <div data-materyaller data-ders="matematik"><p>Loading…</p></div>
+      <noscript><p class="empty">Please turn on JavaScript to see the materials.</p></noscript>
+    </div>
+  </main>
+
+  <footer lang="tr">
+    <div class="wrap">
+      <p>IELEV'de okuyan GIB öğrencileri için.</p>
+      <p><a href="ekle.html#konu">Konu ekle</a> · <a href="ekle.html#materyal">Materyal ekle</a> · <a href="ekle.html#sil">Yönetici</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var DERSLER = ["kimya", "biyoloji", "fizik"];
+  var DERSLER = ["kimya", "biyoloji", "fizik", "matematik"];
   var SEVIYELER = ["SL", "HL"];
   var ALANLAR = ["sinif", "seviye", "konu"]; // Filtrelerin sırası
   var YAZILAR = {

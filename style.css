@@ -8,6 +8,7 @@
   --kimya: #ffc533;
   --biyoloji: #7ed09a;
   --fizik: #93b8ff;
+  --matematik: #ff9f8a;
   --side: clamp(1rem, 5vw, 3rem);
 }
 
@@ -23,6 +24,7 @@ body {
 .kimya { --subject: var(--kimya); }
 .biyoloji { --subject: var(--biyoloji); }
 .fizik { --subject: var(--fizik); }
+.matematik { --subject: var(--matematik); }
 
 .wrap {
   max-width: 68rem;
@@ -51,7 +53,8 @@ a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .brand { font-weight: 700; text-decoration: none; padding-block: .6rem; }
 .top ul {
   display: flex;
-  gap: clamp(1rem, 4vw, 1.75rem);
+  flex-wrap: wrap;
+  gap: 0 clamp(.7rem, 3vw, 1.75rem);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -159,4 +162,11 @@ footer .wrap { padding-block: 1.5rem; }
 @media (min-width: 48rem) {
   .group { display: grid; grid-template-columns: 16rem 1fr; gap: 2rem; }
   .group h2 { margin: 0; }
+}
+
+@media (max-width: 30rem) {
+  /* Beş menü öğesi telefonda tek satıra sığar. */
+  .top ul { font-size: .9375rem; column-gap: .7rem; }
+  /* "Mathematics" uzun olduğu için dar telefonlarda küçülür. */
+  .matematik .head h1 { font-size: clamp(2rem, 10vw, 2.5rem); }
 }
