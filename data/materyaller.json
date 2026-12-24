@@ -78,5 +78,13 @@
     "konu": "Past Papers",
     "baslik": "2022 November - Past Paper",
     "link": "dosyalar/kimya-11-hl-2022-november-past-paper.pdf"
+  },
+  {
+    "ders": "kimya",
+    "sinif": 11,
+    "seviye": "HL",
+    "konu": "Özet (Öğrenci Yapımı)",
+    "baslik": "IB Chemie HL (September bis Dezember)",
+    "link": "dosyalar/kimya-11-hl-ib-chemie-hl-september-bis-dezember.pdf"
   }
 ]
